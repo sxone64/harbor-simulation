@@ -1,5 +1,8 @@
 package com.github.sxone64.harbor.model;
 
+import com.github.sxone64.harbor.model.state.impl.CustomsTanker;
+import com.github.sxone64.harbor.model.state.impl.FireBrigadeTanker;
+import com.github.sxone64.harbor.model.state.impl.GuardTanker;
 import java.io.Serial;
 import org.jspecify.annotations.NullMarked;
 
@@ -9,7 +12,8 @@ import org.jspecify.annotations.NullMarked;
  * liters).
  */
 @NullMarked
-public non-sealed class Tanker extends Ship {
+public sealed class Tanker extends Ship
+        permits GuardTanker, CustomsTanker, FireBrigadeTanker {
 
     @Serial
     private static final long serialVersionUID = 1L;

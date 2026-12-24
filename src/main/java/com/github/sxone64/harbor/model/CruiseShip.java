@@ -1,11 +1,14 @@
 package com.github.sxone64.harbor.model;
 
+import com.github.sxone64.harbor.model.state.impl.CustomsCruiseShip;
+import com.github.sxone64.harbor.model.state.impl.GuardCruiseShip;
 import java.io.Serial;
 import org.jspecify.annotations.NullMarked;
 
 /** A ship that carries passengers. */
 @NullMarked
-public non-sealed class CruiseShip extends Ship {
+public sealed class CruiseShip extends Ship
+        permits GuardCruiseShip, CustomsCruiseShip {
 
     @Serial
     private static final long serialVersionUID = 1L;

@@ -1,5 +1,6 @@
 package com.github.sxone64.harbor.model;
 
+import com.github.sxone64.harbor.model.state.impl.GuardContainerShip;
 import java.io.Serial;
 import org.jspecify.annotations.NullMarked;
 
@@ -9,7 +10,8 @@ import org.jspecify.annotations.NullMarked;
  * standard container 20 feet long.
  */
 @NullMarked
-public non-sealed class ContainerShip extends Ship {
+public sealed class ContainerShip extends Ship
+        permits GuardContainerShip {
 
     @Serial
     private static final long serialVersionUID = 1L;
